@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:intl/intl.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:weather_icons/weather_icons.dart'; // ✅ added
 import 'hourly_forecast_screen.dart';
 
@@ -22,7 +23,7 @@ class _ForecastScreenState extends State<ForecastScreen>
   List<dynamic>? _dailyForecast;
   bool _isLoading = true;
 
-  final String _weatherApiKey = "accbc92b587de7a4768e9f4fb9300792";
+  String get _weatherApiKey => dotenv.env['WEATHER_API_KEY'] ?? '';
   final String _city = "Davao";
   final String _countryCode = "PH";
 

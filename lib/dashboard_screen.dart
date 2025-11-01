@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:intl/intl.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'services/user_profile_service.dart';
 import 'detailed_analytics_screen.dart';
 
@@ -16,7 +17,7 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProviderStateMixin {
-  final String _weatherApiKey = "accbc92b587de7a4768e9f4fb9300792";
+  String get _weatherApiKey => dotenv.env['WEATHER_API_KEY'] ?? '';
   final String _city = "Davao";
   final String _countryCode = "PH";
   final UserProfileService _profileService = UserProfileService();

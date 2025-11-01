@@ -19,6 +19,7 @@ dependencies:
   weather_icons: ^3.0.0
   supabase_flutter: ^2.5.0
   qr_flutter: ^4.1.0
+  flutter_dotenv: ^6.0.0
 
 dev_dependencies:
   flutter_test:
@@ -32,6 +33,7 @@ flutter:
     - assets/fonts/
     - assets/images/
     - assets/images/logo.png
+    - .env
 
   fonts:
     - family: Digital

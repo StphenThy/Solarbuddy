@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'dart:async';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import 'config/supabase_config.dart';
 import 'services/auth_service.dart';
@@ -18,6 +19,9 @@ import 'profile_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  
+  // Load environment variables
+  await dotenv.load(fileName: ".env");
   
   // Initialize Supabase
   await SupabaseConfig.initialize();
@@ -178,8 +182,8 @@ class _MainNavigationState extends State<MainNavigation> {
     await prefs.setInt('selectedPageIndex', index);
   }
 
-  // 🔑 Your API Key + Location (copied from ForecastScreen)
-  final String _weatherApiKey = "accbc92b587de7a4768e9f4fb9300792";
+  // 🔑 Weather API Key from environment
+  String get _weatherApiKey => dotenv.env['WEATHER_API_KEY'] ?? '';
   final String _city = "Davao";
   final String _countryCode = "PH";
 

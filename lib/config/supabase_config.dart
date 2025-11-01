@@ -1,9 +1,10 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class SupabaseConfig {
-  // Supabase credentials
-  static const String supabaseUrl = 'https://xqinapjzstfgqgavnjmu.supabase.co';
-  static const String supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhxaW5hcGp6c3RmZ3FnYXZuam11Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE2MTA2NDgsImV4cCI6MjA3NzE4NjY0OH0.8DOl0Xep4qH3iY6sA_0gR1-Zp2GbcqSiS6-UGwrzo9Y';
+  // Supabase credentials from environment variables
+  static String get supabaseUrl => dotenv.env['SUPABASE_URL'] ?? '';
+  static String get supabaseAnonKey => dotenv.env['SUPABASE_ANON_KEY'] ?? '';
 
   // Initialize Supabase
   static Future<void> initialize() async {

@@ -3,6 +3,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:intl/intl.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'services/planner_service.dart';
 
 class DetailedAnalyticsScreen extends StatefulWidget {
@@ -13,7 +14,7 @@ class DetailedAnalyticsScreen extends StatefulWidget {
 }
 
 class _DetailedAnalyticsScreenState extends State<DetailedAnalyticsScreen> with TickerProviderStateMixin {
-  final String _weatherApiKey = "accbc92b587de7a4768e9f4fb9300792";
+  String get _weatherApiKey => dotenv.env['WEATHER_API_KEY'] ?? '';
   final String _city = "Davao";
   final String _countryCode = "PH";
   final PlannerService _plannerService = PlannerService();
