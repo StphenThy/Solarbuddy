@@ -1,0 +1,46 @@
+name: solarbuddy
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_svg: ^2.0.7
+  fl_chart: ^0.65.0
+  shared_preferences: ^2.2.2
+  cupertino_icons: ^1.0.8
+  http: ^1.5.0
+  intl: ^0.18.1
+  weather_icons: ^3.0.0
+  supabase_flutter: ^2.5.0
+  qr_flutter: ^4.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/fonts/
+    - assets/images/
+    - assets/images/logo.png
+
+  fonts:
+    - family: Digital
+      fonts:
+        - asset: assets/fonts/digital.TTF
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700
